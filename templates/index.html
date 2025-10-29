@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            text-align: center;
+            padding: 40px;
+        }
+        form {
+            background: white;
+            display: inline-block;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, select {
+            margin: 10px;
+            padding: 10px;
+            width: 200px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        h2 {
+            color: #333;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎓 Student Performance Prediction</h2>
+    <form action="/predict" method="post">
+        <input type="number" name="study_hours" placeholder="Study Hours" required><br>
+        <input type="number" name="attendance" placeholder="Attendance %" required><br>
+        
+        <select name="parental_education" required>
+            <option value="1">High School</option>
+            <option value="2">Graduate</option>
+            <option value="3">Postgraduate</option>
+        </select><br>
+        
+        <select name="gender" required>
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+        </select><br>
+        
+        <button type="submit">Predict Score</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+
+</body>
+</html>
